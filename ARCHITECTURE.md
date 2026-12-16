@@ -1,0 +1,103 @@
+﻿# EDEN system architecture
+
+[Project overview](README.md) / Architecture
+
+## 01 · Running today
+
+The experiment runs in one Python process. The browser reads a snapshot of the learned policies, so changing partners never retrains a model.
+
+~~~mermaid
+flowchart TD
+    A[Seeds 0 through 31] --> B[train]
+    B --> C[32 frozen policy pairs]
+    C --> D[experiment and score]
+    D --> E[results.json]
+    D --> F[Embed results in template]
+    T[template.html] --> F
+    F --> L[lab.html]
+    L --> V[Offline partner comparison]
+~~~
+
+### Learning and evaluation
+
+Each learner owns a 4 by 4 value table initialized to zero. The scout indexes by grove and symbol. The forager indexes by symbol and destination. Both choose randomly with probability epsilon, which falls linearly from 1 to a floor of 0.04. Small random perturbations break ties during training.
+
+After each round the selected entry moves 8% of the way toward the binary payoff. Each round ends immediately, so there is no future reward term. The agents exchange only a symbol. Each receives the same outcome.
+
+Training returns the highest-valued action for each input. For grove g, the evaluator checks whether seeker[scout[g]] equals g. It averages this indicator over four groves. The stranger score replaces the seeker with each of the other 31 seekers. The scrambled score adds offsets 0 through 3 modulo four to each sent symbol and averages the four outcomes.
+
+### Saved data contract
+
+One JSON object per seed. Array indices and actions are zero-based. The viewer labels groves 1 through 4.
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| seed | integer | Independent training run |
+| scout | four integers | Grove to signal |
+| seeker | four integers | Signal to destination |
+| paired | fraction | Accuracy with training partner |
+| stranger | fraction | Mean accuracy with other partners |
+| scrambled | fraction | Accuracy under uniform signal replacement |
+
+The viewer assumes contiguous ordered seeds. It embeds locally generated numeric data. The snapshot omits the value tables and training history, so reproducing learning requires rerunning training.
+
+## 02 · Proposed spatial system
+
+**Design target** — 32 parallel 16 × 16 orchards with eight agents each. Start smaller for correctness checks. Profile GPU memory and steps per second before increasing the batch size.
+
+~~~mermaid
+flowchart TB
+    Config[Run configuration and seeds] --> World
+    subgraph Simulation
+        World[World state] --> Obs[Local observation builder]
+        Resolve[Simultaneous action resolver] --> World
+        Resolve --> Pay[Individual energy changes]
+    end
+    subgraph Learning
+        Obs --> Policy[Recurrent actor]
+        Memory[Per-agent memory] --> Policy
+        Policy --> Memory
+        Policy -->|Move and signal| Resolve
+        Policy --> Buffer[Rollout buffer]
+        Pay --> Buffer
+        Buffer --> PPO[PPO learner and critic]
+        PPO -->|Updated weights| Policy
+    end
+    World --> Snapshot[Evaluation checkpoint]
+    Policy --> Snapshot
+    Memory --> Snapshot
+    Snapshot --> Fork[Matched intervention runs]
+    Fork --> Report[Metrics and replay viewer]
+~~~
+
+### Boundaries and timing
+
+1. **World** owns positions, energy, renewable food, recent messages and the step counter. Separate random streams handle map generation, growth, action sampling and tie-breaking.
+2. **Observation builder** exposes a 5 × 5 local view, own energy and nearby signals from the previous step. Mask distant agents and hidden fruit. The actor never receives the full map.
+3. **Actor** uses a small convolutional encoder and a GRU. Share weights initially, with separate hidden state per agent. Produce a move or wait action and a symbol or silence. Reset memory at episode boundaries.
+4. **Resolver** computes all movement proposals from the same snapshot. Reject contested destinations and moves into occupied cells. Apply movement and transmission costs, award fruit to the occupant, then regrow food. Deliver messages on the next step to prevent same-step feedback.
+5. **Trainer** records observations, recurrent state, actions, log probabilities, values, individual rewards and terminal masks. Update with contiguous recurrent sequences. Keep evaluation weights frozen.
+6. **Recorder** stores the configuration, code revision, seeds, model weights and evaluation snapshots. Save sampled replays separately from training batches so visualization cannot slow the training loop.
+
+### The decisive test
+
+Fork the same evaluation snapshot, including agent memories and random generator states. Precompute environmental randomness by time and cell so divergent actions do not shift the weather sequence.
+
+| Branch | Intervention | Question |
+| --- | --- | --- |
+| Normal | Deliver messages unchanged | How well does the population forage? |
+| Shuffled | Permute non-silent symbols among recipients while preserving costs and delivery times | Does message content matter? |
+| Muted | Hide all incoming messages while retaining sender costs | Does receiving any signal matter? |
+| Silent baseline | Train separate agents without communication or messaging costs | Is communication worth its cost? |
+
+Measure food per agent, energy spent signalling, survival time and sender returns over the next 20 steps. Compare paired differences by independent training seed on held-out maps. Report uncertainty across seeds. Silence, a null result or worse performance are valid outcomes.
+
+### What would count as emergence?
+
+- **Specialization** requires persistent differences in behaviour after randomizing starting positions and resource access.
+- **Reciprocity** requires preferential help after receiving help. Randomize partner identity and compare independently trained policies to control for shared weights.
+- **Cultural transmission** requires a convention to persist across gradual replacement by inexperienced learners. Compare against simultaneous replacement with no experienced partners.
+
+### Implementation order
+
+First test deterministic replay, collision symmetry, energy accounting and observation masking. Then benchmark random and greedy policies. Train a silent recurrent baseline before adding messages. Add branching replay before interpreting any apparent social behaviour. Defer evolutionary selection and learned world models until these controls work.
