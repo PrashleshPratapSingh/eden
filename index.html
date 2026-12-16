@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>EDEN · Orchard observatory</title>
+<title>EDEN | Can kindness evolve?</title>
 <style>
 *{box-sizing:border-box}body{background:#0b1415;color:#e9f1e7;font:15px system-ui;margin:0 auto;max-width:1150px;padding:22px}
 header,section,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
@@ -23,25 +23,197 @@ body{padding:12px}main{grid-template-columns:1fr 256px;gap:12px}article{padding:
 h1{font-size:28px}b{font-size:21px}small{font-size:11px}button{padding:7px 9px}
 }
 @media(max-width:709px){main{grid-template-columns:1fr}body{padding:12px}nav{margin-bottom:12px;gap:5px}button{padding:8px}h1{font-size:29px}}
+html{scroll-behavior:smooth;scroll-padding-top:22px;background:#faf8ed}
+body{padding:0;margin:0;max-width:none;background:none;font-family:system-ui,sans-serif}
+.front,.inside,.conclusion{width:min(1140px,92%);margin:auto}
+.front,.conclusion{color:#143e31}
+.front a,.conclusion a{color:inherit;text-decoration:none}
+.front header{padding:21px 0;border-color:#d6dbca}
+.logo{display:flex;align-items:center;font:bold 37px/1 Georgia;letter-spacing:-2px;gap:6px}
+.front nav{gap:32px;font-size:14px;font-weight:550;margin:0}
+.front nav a:hover,.conclusion a:hover{text-decoration:underline}
+.hero{display:grid;grid-template-columns:1fr 1.05fr;align-items:center;gap:12px;padding:5% 0 6%}
+.front small,.conclusion small{color:#447053;font:bold 12px monospace;letter-spacing:1.6px}
+.intro i{background:#7bbd4f;box-shadow:0 0 0 4px #e5f0cf;margin-right:7px}
+.front h1{font:normal clamp(50px,7.45vw,99px)/.95 Georgia;letter-spacing:-.06em;margin:26px 0}
+.front em{font:italic 1.03em Georgia;color:#508351;line-height:1}
+.front p,.conclusion p{font:17px/1.65 system-ui;color:#446052;max-width:49ch}
+.front .cta{display:inline-flex;align-items:center;gap:32px;background:#164834;color:white;border-radius:100px;padding:14px 24px;margin-top:14px;font-weight:560}
+.cta span{font-size:21px}.front .cta:hover{background:#357157}
+.poster{width:100%;overflow:visible}.bob{animation:breathe 3s ease-in-out infinite}.second{animation-delay:-1.5s}
+@keyframes breathe{50%{transform:translateY(-7px)}}
+#experiment,.conclusion{border-top:1px solid #c8d3c1;padding:55px 0 70px}
+.front h2,.conclusion h2,.inside h1{font:normal clamp(34px,4vw,58px)/1.08 Georgia;letter-spacing:-.042em;margin:16px 0 34px}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:4%}
+.cols b{font:600 19px system-ui;color:#204a37}.cols p{font-size:16px}
+#lab{background:#0b1917;padding:50px 0;margin:0}
+.inside h1{margin:16px 0}.inside article{background:#132723}
+#decision{color:#c5ef9d;font:13px/1.6 monospace;margin-top:10px}
+.conclusion p{max-width:68ch}.conclusion b{color:#21553e;font-size:36px}
+.conclusion a{display:inline-block;border-bottom:1px solid;margin:16px 25px 0 0}
+@media(max-width:950px){.front,.inside,.conclusion{width:95%}.intro p{font-size:15px}.hero{padding:45px 0}.front nav{gap:18px}.cols{gap:16px}}
+@media(max-width:709px){
+.front,.inside,.conclusion{width:91%}.hero,.cols{grid-template-columns:1fr}.front nav{gap:12px;font-size:12px}
+.front nav a:first-child{display:none}.logo{font-size:32px}.intro{text-align:center}.intro p{margin:auto}.poster{max-width:410px;margin:auto}
+.front h1{font-size:clamp(55px,13vw,78px);margin:20px 0}.hero{padding:42px 0 22px}.front .cta{margin-top:23px}
+#experiment,.conclusion,#lab{padding:36px 0}.cols p{margin:8px 0}.front small,.conclusion small{font-size:11px}.cols{gap:24px}
+#seek{min-width:70%}.inside article{padding:12px}.inside svg{width:45%}}
+@media(prefers-reduced-motion:reduce){.bob{animation:none}html{scroll-behavior:auto}}
+
+.front header,.hero,#experiment,.conclusion{position:relative}
+.front .logo{letter-spacing:-2.5px}
+body{background:radial-gradient(ellipse at 85% 8%,#e7f0d977,transparent 27%),#faf8ed}
+.sketch{width:100%;height:130px;display:block;margin:0 auto 18px}
+.cols>div{min-width:0}
+.intro em{position:relative;display:inline-block;padding-bottom:10px}
+.scribble{position:absolute;width:106%;bottom:-3px;left:-3%;height:15px}
+.bee{animation:breathe 3.3s ease-in-out infinite alternate}
+.sprig{position:absolute;right:4%;top:34px;width:97px;transform:rotate(13deg)}
+.fieldlabel{display:block;margin:20px 0 0;color:#648071;font-size:13px}
+.conclusion .cols{margin:30px 0;padding:25px 0;border-block:1px dashed #9bb594}
+.conclusion h2{max-width:85%}
+#experiment>p{max-width:730px;margin:-15px 0 36px}
+#experiment .cols>div{padding:15px 18px 10px;border-radius:24px;background:#e8efd8}
+#experiment .cols>div:nth-child(2){background:#fae9cb}
+#experiment .cols>div:nth-child(3){background:#ebe6f4}
+#experiment .cols{gap:18px}
+.front p{font-size:clamp(16px,1.38vw,18px)}
+.inside p{font-size:15px;max-width:76ch}
+@media(max-width:850px){.sprig{display:none}#experiment .cols>div{padding:12px}.sketch{height:95px}.conclusion h2{max-width:none}}
+@media(max-width:709px){.sketch{height:130px}.intro small{font-size:10px}#experiment .cols>div{padding:20px}.front h1{margin-bottom:26px}}
+@media(prefers-reduced-motion:reduce){.bee{animation:none}}
 </style>
-<header><strong>✳ EDEN</strong><small>FIELD LAB &nbsp; / &nbsp; 02 &nbsp; · &nbsp; ORCHARD</small><small id="clock" aria-live="off"></small></header>
-<section><h1>Life in the orchard</h1><nav>
+<body id="home"><div class="front">
+<header><a class="logo" href="#home"><svg width="32" height="32" viewBox="0 0 32 32"><path fill="#21553e" d="M15 28C15 13 1 23 1 6q15-1 15 14Q14 2 31 2q1 16-12 17l-1 9z"/></svg>eden</a>
+<nav><a href="#experiment">The experiment</a><a href="#results">Findings</a><a href="https://github.com/PrashleshPratapSingh/eden">GitHub ↗</a></nav></header>
+<div class="hero">
+<div class="intro"><small><i></i> AN AI EXPERIMENT IN COOPERATION</small>
+<h1>Can kindness<br><em>evolve?<svg class="scribble" viewBox="0 0 240 18" preserveAspectRatio="none"><path d="M4 12Q88 -3 235 8Q115 6 43 16" fill="none" stroke="#e99849" stroke-width="4" stroke-linecap="round"/></svg></em></h1>
+<p>EDEN is a virtual world where eight AI creatures search for food. We’re testing whether they learn to help each other when sharing costs energy and earns no reward.</p>
+<a class="cta" href="#lab">Enter the orchard <span>↘</span></a>
+</div>
+<svg class="poster" viewBox="0 0 560 480" role="img" aria-label="Two sprout creatures meeting beside an apple on a floating meadow">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#c8e9e6"/><stop offset="1" stop-color="#eff0c0"/></linearGradient>
+<linearGradient id="grass" x2="0" y2="1"><stop stop-color="#cce979"/><stop offset="1" stop-color="#95c958"/></linearGradient>
+<g id="sprout" stroke="#193f32" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<ellipse cx="-26" cy="0" rx="13" ry="9" fill="#213d32"/><ellipse cx="26" cy="0" rx="13" ry="9" fill="#213d32"/>
+<path d="M-57 -40 Q-54 -107 0 -108 Q54 -108 57 -40 Q60 1 0 1 Q-60 1 -57 -40" fill="currentColor"/>
+<path d="M-54 -31 Q-10 6 54 -36 Q52 -1 0 -2 Q-49 -2 -54 -31" opacity=".11" stroke="none"/>
+<path d="M0 -109 Q-3 -124 3 -135 M0 -113 Q-34 -108 -36 -138 Q-3 -139 0 -113 M1 -127 Q3 -152 33 -149 Q28 -125 1 -127" fill="#80bd52"/>
+<path d="M-32 -83 l8 -6" stroke="white" opacity=".75" stroke-width="8"/>
+<path d="M-10 -56 v8 M22 -56 v8" stroke-width="8"/>
+<path d="M1 -43 q5 6 10 0" fill="none" stroke-width="3"/>
+<path d="M-30 -39 h8 M35 -39 h8" stroke-width="6" stroke="#fb927d"/>
+</g>
+<g id="flower"><path d="M0 0v-16" stroke="#418446" stroke-width="3"/><path d="M0 -16v-1M-6 -11h1m10 0h1M-4 -5h1m7 0h1" stroke="white" stroke-width="7" stroke-linecap="round"/><circle cy="-11" r="3" fill="#f6ac35"/></g>
+<g id="apple" stroke="#532f24" stroke-width="3"><path fill="#fb714d" d="M0 -30C-26 -44 -28 0 -5 0L2 -1C23 6 29 -42 0 -30Z"/><path d="M0 -29q-1 -9 5 -14M1 -34q-13 1 -13 -9q10 -1 13 9" fill="#699b47"/><path d="M-11 -21l2 -3" stroke="white" stroke-linecap="round"/></g>
+</defs>
+<circle cx="280" cy="224" r="211" fill="url(#sky)"/>
+<circle cx="366" cy="110" r="46" fill="#fff7c4"/>
+<path d="M42 153q0 -18 24 -18q14 -48 59 -14q38 -4 37 32M376 174q1 -16 26 -16q25 -51 60 -11q31 -8 44 27" fill="#fffef2"/>
+<g stroke="#254b35" stroke-width="3">
+<path d="M40 304Q50 431 279 449Q514 440 524 304" fill="#a97250"/>
+<path d="M39 302Q48 399 279 408Q516 397 525 300" fill="#5d944a"/>
+<ellipse cx="282" cy="296" rx="245" ry="97" fill="url(#grass)"/></g>
+<g fill="#6a9d44"><ellipse cx="181" cy="308" rx="72" ry="15"/><ellipse cx="381" cy="327" rx="62" ry="13"/><ellipse cx="284" cy="329" rx="23" ry="6"/></g>
+<path d="M8 214 C51 250 101 182 63 180 S48 225 101 190" fill="none" stroke="#435b42" stroke-dasharray="4 6" stroke-width="2"/>
+<g class="bee"><g transform="translate(115 181) rotate(-24)" stroke="#2d392c" stroke-width="2.5"><ellipse cx="-5" cy="-10" rx="5" ry="8" fill="white"/><ellipse cx="4" cy="-10" rx="5" ry="8" fill="white"/><ellipse rx="15" ry="10" fill="#ffd255"/><path d="M-7 -8V8M0 -9V9" stroke-width="4"/><circle cx="9" cy="-1" r="1"/></g></g>
+<g fill="none" stroke="#264932" stroke-width="2.5" stroke-linecap="round"><path d="M462 105q14 3 16 20q1 -17 15 -19q-15 -4 -15 -18q-3 15 -16 17ZM496 78h14m-7 -7v14M140 42v20m-10 -10h20M85 80h12m-6 -6v12"/>
+<path d="M26 273q20 -33 33 -10M523 259q22 -23 18 -43q-29 4 -18 43M520 258q-18 -7 -18 -26q18 2 18 26" fill="#a9d671"/></g>
+<g class="bob"><use href="#sprout" transform="translate(181 302) scale(1.22)" color="#ffbc64"/></g>
+<g class="bob second"><use href="#sprout" transform="translate(382 322) scale(-.93 .93)" color="#bcaffd"/></g>
+<use href="#apple" x="285" y="327"/><use href="#flower" x="94" y="314"/><use href="#flower" x="104" y="329"/><use href="#flower" x="457" y="288"/><use href="#flower" x="422" y="353"/><use href="#flower" x="212" y="370"/>
+<path d="M271 361q50 20 88 -17M67 292q-18 -25 37 -47" fill="none" stroke="#497948" stroke-width="3" stroke-dasharray="5 7"/>
+<g stroke="#386e42" fill="none" stroke-width="3"><path d="M143 352l-6 -8m6 8l3 -11m4 10l4 -5M466 318l-4 -10m10 9l6 -10M255 243l-4 -11m9 11l7 -12"/></g>
+<g font-family="monospace" font-size="13" fill="#254934" text-anchor="middle"><g transform="translate(285 162) rotate(-6)"><rect x="-44" y="-21" width="88" height="34" rx="17" fill="#fffef0" stroke="#254934"/><text>Share?</text></g></g>
+</svg></div>
+<div id="experiment"><small>01 &nbsp; / &nbsp; THE EXPERIMENT</small><h2>How do the creatures learn?</h2><p>We build the world and set the costs. A neural network decides what to do. Here’s what happens across one round of training.</p>
+<div class="cols"><div><svg aria-hidden="true" class="sketch" viewBox="0 0 240 135"><g stroke="#254934" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M85 16H154V45H211V93H154V121H85V93H28V45H85Z" fill="#fff9de" stroke-dasharray="5 5"/><use href="#sprout" transform="translate(117 100) scale(.5)" color="#ffbe62"/><use href="#apple" transform="translate(182 80) scale(.74)"/><path d="M148 58l8 -6m-9 16h10M61 70l-5 -9m6 9l5 -8"/></g></svg><b>01 &nbsp; Look around</b><p>Each creature can spot fruit up to two steps away and sense the energy of a neighbor right beside it.</p></div>
+<div><svg aria-hidden="true" class="sketch" viewBox="0 0 240 135"><g stroke="#254934" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"><use href="#sprout" transform="translate(54 119) scale(.56)" color="#b3a5f0"/><use href="#sprout" transform="translate(188 119) scale(-.54 .54)" color="#ffac8e"/><path d="M74 52Q117 -6 165 49l-13 -2m13 2l-2 -13" stroke-dasharray="5 4"/><path fill="#ff805f" d="M119 95C77 64 113 53 120 70C131 52 161 65 119 95Z"/><path d="M114 108h12m-6 -6v12"/></g></svg><b>02 &nbsp; Make a choice</b><p>Move, wait or give a neighbor 5 energy. A turn costs 1 energy. An apple restores 12. Nobody tells the creatures when to share.</p></div>
+<div><svg aria-hidden="true" class="sketch" viewBox="0 0 240 135"><g stroke="#254934" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M28 103Q18 39 66 29M62 21l7 8 -5 11M207 30Q232 96 185 110l7 -12m-7 12l14 4"/><use href="#sprout" transform="translate(88 109) scale(.38)" color="#8bd2bb"/><use href="#sprout" transform="translate(149 107) scale(.61)" color="#8bd2bb"/><path d="M178 22h14m-7 -7v14M53 66h10m-5 -5v10"/></g></svg><b>03 &nbsp; Try again</b><p>We test small changes to the network in 2,048 worlds at once. Changes that help a creature eat and keep energy guide the next generation.</p></div></div></div>
+</div>
+<div id="lab"><div class="inside">
+<header><strong>✳ EDEN</strong><small>02 &nbsp; / &nbsp; LIVE SIMULATION</small><small id="clock" aria-live="off"></small></header>
+<section><h1>Inside the orchard</h1><nav>
 <button id="pause">Pause</button><button id="step">Step</button><button id="speed">1×</button><button id="reset">Restart</button><button id="new">New seed</button>
 </nav></section>
+<p>Start with Replay learning. Watch early foragers wander, then see how later generations find fruit. Select a creature to inspect its choices. The numbers above the orchard are averages from training evaluations. The counters beside the map describe your world.</p>
+<article style="margin-top:8px">
+<section><div><small id="mode"></small><h2 id="gen"></h2></div>
+<svg viewBox="0 0 240 48" width="240" height="48" aria-label="Fitness over generations"><polyline id="curve" fill="none" stroke="#b7ee92" stroke-width="2"/></svg>
+<div><small>FITNESS</small><b id="fitness"></b></div><div><small>FRUIT / AGENT</small><b id="fruit"></b></div><div><small>GIFTS / AGENT</small><b id="given"></b></div></section>
+<section><small>GEN 0</small><input aria-label="Generation" id="seek" type="range" min="0" max="0" style="flex:1;accent-color:#b7ee92"><button id="replay">Replay learning</button><button id="follow">Follow latest</button></section>
+<small id="source"></small></article>
 <main><div>
 <canvas width="960" height="960" aria-label="Live orchard. Select an agent or click an empty tile to plant fruit."></canvas>
-<section class="key"><span style="color:#ffd176">● Fruit</span><span style="color:#8bf6db">↗ Energy gift</span><span style="color:#ffa894">◎ Yield</span><span>Click open ground to plant</span></section>
-<p>Select a forager to reveal its local view and recent path. Select again to clear. Rule-based agents share energy with neighbors and detour after competing for the same tile.</p>
+<section class="key"><span style="color:#fa7755">● Fruit</span><span style="color:#8bf6db">↗ Energy gift</span><span style="color:#ffa894">◎ Yield</span><span>Click open ground to plant</span></section>
+<p>Fitness combines fruit eaten and energy retained. Select a forager to highlight its field of view and recent path. Select again to clear. The network chooses whether to give. Gifts cost 5 energy. Playback controls affect this world only.</p>
 </div><aside>
 <article><section><div><small>HARVESTS</small><b id="meals"></b></div><div><small>GIFTS</small><b id="gifts"></b></div><div><small>YIELDS</small><b id="yields"></b></div></section></article>
-<article><h2>Foragers &nbsp; <small>ENERGY / 100</small></h2><div id="agents"></div></article>
+<article><h2>Foragers &nbsp; <small>ENERGY / 100</small></h2><div id="agents"></div><div id="decision"></div></article>
 <article><h2>Field notes</h2><div id="feed"></div></article>
-</aside></main>
+</aside></main></div></div>
+<div class="conclusion" id="results"><svg class="sprig" viewBox="0 0 100 110"><use href="#sprout" transform="translate(50 100) scale(-.63 .63)" color="#91dcc9"/></svg><small>03 &nbsp; / &nbsp; FIELD NOTES</small>
+<h2>They found more food and shared less.</h2>
+<div class="cols"><div><small>FRUIT PER AGENT</small><b id="outFood"></b></div><div><small>GIFTS PER AGENT</small><b id="outGive"></b></div><div><small>GENERATIONS</small><b id="outGen"></b></div></div>
+<p>In this run, we saw no clear evidence that cooperation emerged. We compared the starting and final networks on the same 1,024 worlds for 96 turns each. A transfer requires a nearby partner with room for energy, so fewer gifts alone cannot tell us whether agents became less generous.</p>
+<p>We measured behavior in one simulated environment. There was no bonus for helping, no memory of who helped whom, and no way to promise a future favor. What might change if partners could remember each other?</p>
+<a href="#lab" id="compare">Watch from generation zero</a><a href="https://github.com/PrashleshPratapSingh/eden/blob/main/ARCHITECTURE.md">Read the methods</a><a href="lab.html">Explore the signaling study</a></div>
+<script src="policy.js"></script>
 <script src="orchard.js"></script>
 <script>
 const $=id=>document.getElementById(id),canvas=document.querySelector("canvas"),c=canvas.getContext("2d");
 let seed=1,w=new Orchard(seed),selected=-1,rate=1,running=true,phase=0,last=performance.now();
+let replayTimer,lastChange=0, following=true,model=window.edenModel;
+function choose(i,restart){
+  const row=model.history[i],end=model.history.at(-1);
+  $("outFood").textContent=model.history[0][2].toFixed(2)+" to "+end[2].toFixed(2);
+  $("outGive").textContent=model.history[0][3].toFixed(3)+" to "+end[3].toFixed(3);
+  $("outGen").textContent=end[0];
+  $("seek").max=model.history.length-1;$("seek").value=i;
+  $("gen").textContent="Generation "+row[0];
+  $("mode").textContent=following?(model.done?"TRAINED POLICY":"LATEST CHECKPOINT"):"REPLAY";
+  $("source").textContent=model.device+" / "+(model.worlds/2)+" evaluation worlds / 96 steps per agent";
+  ["fitness","fruit","given"].forEach((id,j)=>$(id).textContent=row[j+1].toFixed(j===2?3:2));
+  $("curve").setAttribute("points",model.history.slice(0,i+1).map((r,j)=>[j*238/Math.max(1,model.history.length-1),47-r[1]*2].join(",")).join(" "));
+  if(restart)reset();
+  w.weights=model.snapshots[i];decision();
+}
+$("replay").onclick=()=>{
+  clearInterval(replayTimer);following=false;play(true);choose(0,true);
+  let i=0;
+  replayTimer=setInterval(()=>{
+    choose(++i,false);
+    if(i===model.history.length-1)clearInterval(replayTimer);
+  },1250);
+  if(model.history.length<2)clearInterval(replayTimer);
+};
+$("seek").oninput=e=>{clearInterval(replayTimer);following=false;choose(+e.target.value,true)};
+$("follow").onclick=()=>{clearInterval(replayTimer);following=true;choose(model.history.length-1,true)};
+if(["localhost","127.0.0.1"].includes(location.hostname))setInterval(async()=>{
+  try{
+    const response=await fetch("policy.js",{cache:"no-store"});
+    if(!response.ok)throw Error();
+    const updated=JSON.parse((await response.text()).trim().slice("window.edenModel=".length,-1));
+    if(following){
+      const changed=updated.history.length!==model.history.length;
+      model=updated;window.edenModel=model;
+      choose(model.history.length-1,false);
+      if(changed)lastChange=Date.now();
+      if(Date.now()-lastChange<6000&&!model.done)$("mode").textContent="LIVE TRAINING";
+    }
+  }catch{ $("mode").textContent="OFFLINE CHECKPOINT" }
+},1200);
+$("compare").onclick=()=>$("replay").click();
+function decision(){
+  if(selected<0){$("decision").textContent="Select a forager to see its next move probabilities.";return}
+  const a=w.agents[selected],p=w.probabilities(a);
+  const pct=values=>(100*values.reduce((x,y)=>x+y,0)).toFixed(1)+"%";
+  $("decision").textContent=names[selected]+" / Move "+pct(p.slice(0,4))+" / Give "+pct(p.slice(4,8))+" / Wait "+pct([p[8]]);
+}
 function report(){
+  decision();
   $("clock").textContent="SEED "+seed+"  /  TICK "+w.tick;
   for(const k of ["meals","gifts","yields"])$(k).textContent=w[k];
   $("feed").innerHTML=w.log.map(([t,i,msg])=>'<div><time>'+t+'</time><span style="color:'+colors[i]+'">'+names[i]+'</span> '+msg+'</div>').join("")||"Watching the first steps…";
@@ -59,7 +231,7 @@ function play(value){running=value;$("pause").textContent=value?"Pause":"Play"}
 $("pause").onclick=()=>play(!running);
 $("step").onclick=()=>{play(false);w.step();phase=.999;report()};
 $("speed").onclick=()=>{rate=rate===4 ? .5 : rate*2;$("speed").textContent=rate+"×"};
-function reset(){w=new Orchard(seed);phase=0;selected=-1;report()}
+function reset(){w=new Orchard(seed,model.snapshots[+$("seek").value]);phase=0;selected=-1;report()}
 $("reset").onclick=reset;
 $("new").onclick=()=>{seed++;reset()};
 canvas.onclick=e=>{
@@ -86,14 +258,14 @@ function draw(now){
     const x=X(p),y=Y(p);
     c.fillStyle=["#18352c","#19372e","#19362f","#1c3b31"][(p*31^(p*p>>3))%4];
     c.fillRect(x-29,y-29,58,58);
-    if(focus&&Math.abs(X(focus.p)-x)<=120&&Math.abs(Y(focus.p)-y)<=120){
+    if(focus&&(x===X(focus.p)||y===Y(focus.p))&&dist(focus.p,p)<=2){
       c.fillStyle=colors[selected]+"25";c.fillRect(x-29,y-29,58,58);
     }
     if(p%3===0){line(x-16,y+16,x-19,y+10,"#32604a",2);line(x-15,y+16,x-11,y+9,"#32604a",2)}
   }
   for(const p of w.food){
     const x=X(p),y=Y(p);
-    dot(x,y,21,"#ffca5914");dot(x,y+2,11,"#fbaf4f");dot(x-3,y-2,5,"#ffe496");
+    dot(x,y,21,"#ffca5914");dot(x,y+2,11,"#fa7755");dot(x-3,y-2,5,"#ffe496");
     line(x,y-8,x+7,y-16,"#ade97c",5);
   }
   const t=Math.min(1,phase*1.5),s=t*t*(3-2*t);
@@ -103,6 +275,8 @@ function draw(now){
     const x=X(a.prev)*(1-s)+X(a.p)*s,y=Y(a.prev)*(1-s)+Y(a.p)*s;
     dot(x,y+8,22,"#06161088");dot(x,y,selected===a.id?26:23,selected===a.id?"white":"#0c201e");
     dot(x,y,20,col);
+    line(x,y-19,x-4,y-27,"#244f39",4);
+    dot(x-5,y-24,4,"#9fda61");dot(x+3,y-24,4,"#adee83");
     const dx=Math.sign(X(a.p)-X(a.prev))*4,dy=Math.sign(Y(a.p)-Y(a.prev))*4;
     for(const k of [-6,6])dot(x+dx+k,y+dy,3.5,"#112422");
     c.font="bold 17px system-ui";c.textAlign="center";c.lineWidth=5;c.strokeStyle="#10231f";
@@ -120,5 +294,5 @@ function draw(now){
   }
   requestAnimationFrame(draw);
 }
-report();requestAnimationFrame(draw);
+choose(model.history.length-1,false);report();requestAnimationFrame(draw);
 </script></html>

@@ -2,7 +2,30 @@
 
 [Project overview](README.md) / Architecture
 
-## v0.2 · Browser simulation
+## v0.3 · Learning to forage
+
+~~~mermaid
+flowchart LR
+    W[Shared policy] --> P[Opposite perturbations]
+    P --> R[CUDA orchard rollouts]
+    R --> G[Individual fitness differences]
+    G --> A[CUDA gradient reduction]
+    A --> B[Adam update on CPU]
+    B --> W
+    W --> E[Fixed evaluation worlds]
+    E --> J[policy.js]
+    J --> V[Browser simulation and replay]
+~~~
+
+**Policy.** For each cardinal direction the same four tanh units read bias, own energy, fruit one and two cells away, previous cell, neighbor presence, neighbor energy and wall. Two linear heads score moving and giving. A zero logit represents waiting. Mask unavailable choices and sample the softmax across nine actions. The network has 40 parameters and no personal identity or long-term memory.
+
+**World.** Each 16 by 16 orchard starts with eight agents and 21 fruit. Decide simultaneously. Transfer five units only on a sampled gift to an adjacent eligible partner with capacity. Resolve conflicts in ID order with one transfer per participant. Reject contested moves and moves into occupied cells. Every turn costs one energy, then eating adds twelve up to 100. Energy bottoms out at zero without death. Attempt one random regrowth per turn below 26 fruit.
+
+**Learning.** [train.py](train.py) invokes the NVIDIA driver and runtime compiler directly on Windows. [evolve.cu](evolve.cu) simulates 1,024 pairs of worlds per generation. Each pair uses the same randomness with opposite Gaussian perturbations of scale 0.18, independent across individuals. For each agent subtract its minus-world fitness from its plus-world fitness, multiply by its noise vector and average on GPU. CPU Adam performs ascent with step 0.035 and parameter clipping to ±2. Fitness equals fruit eaten plus mean energy divided by ten over 96 steps. No team score enters the update. Shared weights and simultaneous perturbations limit conclusions about independent learning.
+
+**Presentation.** Every five updates, evaluate the unperturbed policy on the same seeds. Each antithetic pair is identical here and counts as one world. The snapshot stores scores, device and weights. Browser JavaScript samples the same policy with double precision, so trajectories may diverge from CUDA. Tests compare aggregate rates. The viewer runs continuously beyond the training horizon. Replay switches checkpoints every 1.25 seconds. The slider resets the world for comparisons.
+
+## v0.2 · Historical browser simulation
 
 ~~~mermaid
 flowchart LR
@@ -61,7 +84,7 @@ One JSON object per seed. Array indices and actions are zero-based. The viewer l
 
 The viewer assumes contiguous ordered seeds. It embeds locally generated numeric data. The snapshot omits the value tables and training history, so reproducing learning requires rerunning training.
 
-## 02 · Proposed spatial system
+## Proposed follow-up · Recurrent communication
 
 **Design target** — 32 parallel 16 × 16 orchards with eight agents each. Start smaller for correctness checks. Profile GPU memory and steps per second before increasing the batch size.
 
