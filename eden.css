@@ -80,3 +80,68 @@ header nav{display:none}.hero,.cards,.lab,.duo{grid-template-columns:minmax(0,1f
 @media(prefers-reduced-motion:reduce){.bounce{animation:none}html{scroll-behavior:auto}}
 
 #history{width:100%;height:130px;margin:12px 0}hr{border:0;border-top:1px solid #b2c6a6;margin:20px 0}#suggest{background:#f8fae9}.bars{display:flex;gap:4px;height:14px;margin:8px 0}.bars span{border-radius:4px}#validation{color:#425c48}
+
+#guide{padding-bottom:45px}
+#guide .guidebar,#guide figcaption,#guide .key,#guide .transport{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#guide .guidebar a{font-size:14px;text-decoration:underline;text-underline-offset:5px;text-decoration-color:#749786}
+#guide h2{margin:26px 0 12px}
+#guide .introcopy{max-width:75ch;font-size:17px}
+#guide .desk{display:grid;grid-template-columns:2.35fr 1fr;gap:4%;margin:38px 0}
+#guide .pair,#evidence{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+#guide figure{margin:0;min-width:0}
+#guide canvas{border-radius:8px;cursor:default}
+#guide figcaption{font-size:18px;font-weight:600}
+#guide figcaption strong{font:normal 22px Georgia;color:#d4eba9}
+#guide figure+figure strong{color:#ffcb99}
+#guide figure div,#guide .key{font-size:14px;color:#c6d8ce;font-variant-numeric:tabular-nums}
+#guide .transport,#guide .key{grid-column:1/-1}
+#guide .transport{padding-top:15px;border-top:1px solid #37534a;flex-wrap:nowrap}
+#guide #watch{width:105px}
+#guide output{font:14px monospace}
+#scrub{min-width:25px;flex:1;accent-color:#bcdf94}
+#guide .key{justify-content:flex-start;gap:20px}
+#guide .key i{width:11px;height:11px;box-shadow:none;background:#ffc36a;margin:0 6px 0 0}
+#guide .key span:nth-child(2) i{background:#89ded1}
+#guide .key span:nth-child(3) i{background:#ff805e}
+#guide aside{border-left:1px solid #40564c;padding-left:10%;align-self:start}
+#guide aside svg{display:block;margin:16px auto 0;width:min(100%,250px)}
+#guide aside p{font-size:15px}
+#guide aside button{padding:7px 13px;font-size:13px}
+#guide #inspector{border-top:1px dashed #658373;padding-top:15px;margin-top:18px;min-height:155px}
+#guide #inspector p{color:#f4f3db}
+#evidence{gap:7%;align-items:center;border-top:1px solid #43594d;padding-top:40px}
+#evidence h3{font-size:clamp(32px,3.3vw,46px)}
+#evidence a{color:#c3ef94}
+#evidence .guidebar{font-size:13px;gap:6px}
+#trialRows{margin:12px 0}
+#trialRows button{width:100%;display:grid;grid-template-columns:30px 1fr 66px;align-items:center;font:13px monospace;background:transparent;color:#eee;border:0;border-radius:3px;padding:6px 3px}
+#trialRows button[aria-pressed=true]{background:#335148}
+#trialRows b{display:block;height:5px;background:#ffc36a}
+#trialRows b+b{background:#89ded1;margin-top:2px}
+#sandbox{border-top:1px solid #456553;padding-top:48px}
+@media(max-width:970px){
+ #guide .desk{grid-template-columns:1.9fr 1fr;gap:24px}
+ #guide aside{padding-left:18px}
+ #guide .pair{align-content:start;gap:12px}
+ #guide figcaption,#guide figcaption strong{font-size:16px}
+ #guide .key{gap:10px;font-size:12px}
+ #guide aside svg{width:155px}
+ #guide aside h3{font-size:24px}
+ #guide aside p{font-size:14px}
+ #guide .introcopy{font-size:16px}
+ #guide .desk{margin-top:26px}
+}
+@media(max-width:735px){
+ #guide .desk,#evidence{grid-template-columns:minmax(0,1fr);gap:26px}
+ #guide aside{padding:18px 0 0;border:0;border-top:1px solid #40564c}
+ #guide aside svg{float:right;width:120px}
+ #guide #inspector{min-height:auto}
+ #guide .transport{gap:6px}#guide #watch{width:78px}
+ #guide .transport button{padding:9px 6px;font-size:13px}
+ #guide output{font-size:12px}
+ #guide figcaption{display:block;font-size:14px}
+ #guide figcaption strong{display:block;font-size:20px}
+ #guide figure div{font-size:12px}
+ #guide .guidebar a{font-size:13px}
+ #guide .key{gap:8px}
+}

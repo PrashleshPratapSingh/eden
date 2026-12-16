@@ -58,9 +58,37 @@
 <div class="cards"><article><svg viewBox="0 0 240 130"><use href="#sprout" transform="translate(110 119) scale(.72)" color="#ffba61"/><use href="#apple" x="176" y="103"/></svg><h3>Meet the founders</h3><p>Each has a slightly different brain. Children inherit small changes. Select a creature to see its history and trading partners.</p></article>
 <article><svg viewBox="0 0 240 130"><use href="#sprout" transform="translate(61 115) scale(.53)" color="#88cebb"/><use href="#sprout" transform="translate(180 115) scale(-.53 .53)" color="#bda6eb"/><path d="M90 53Q117 20 151 47l-4 -11m4 11l-13 2" fill="none" stroke="#244731" stroke-width="3"/><use href="#apple" x="119" y="98"/></svg><h3>Watch them cooperate</h3><p>Neighbors learn a code to find hidden food. Barter follows a fixed rule. Compare the two ways a community can get more energy.</p></article>
 <article><svg viewBox="0 0 240 130"><path d="M120 115V80Q120 57 62 55M120 80Q120 57 178 55" fill="none" stroke="#284731" stroke-width="3" stroke-dasharray="6 4"/><use href="#sprout" transform="translate(55 64) scale(.4)" color="#f5aa6e"/><use href="#sprout" transform="translate(185 64) scale(.4)" color="#94d3bb"/><use href="#apple" x="120" y="124"/></svg><h3>Change one rule</h3><p>Copy the whole world. Turn off trading in the copy. Does the original support more creatures? Repeat on 12 seeds to check.</p></article></div></section></div>
-<section id="world"><div class="wrap"><small>02 &nbsp; / &nbsp; LIVE SIMULATION</small>
-<div class="between"><h2>The living orchard</h2><div class="row"><button id="play">Pause</button><button id="step">Step</button><button id="speed">1×</button><button id="reset">Restart</button><button id="new">New seed</button></div></div>
-<p>Pick a creature to see its family. Lines show encounters. The map runs in your browser, starting with a neural network trained on an RTX 3050.</p>
+<section id="world"><div class="wrap"><div id="guide">
+<div class="guidebar"><small>02 &nbsp; / &nbsp; ORCHARD EXPERIMENT</small><div class="row"><a href="#evidence">See all 12 trials ↓</a><a href="#sandbox">Free play ↗</a></div></div>
+<h2>What if nobody could trade?</h2>
+<p class="introcopy">We copied one orchard at turn 60. The same creatures start in the same places. In the second orchard, they can still find apples, but they can’t trade grain for herbs.</p>
+<div class="desk">
+<div class="pair">
+<figure><figcaption><span>With trade</span><strong id="livingA"></strong></figcaption><canvas id="viewA" width="800" height="800" aria-label="Original orchard with trading"></canvas><div id="totalsA"></div></figure>
+<figure><figcaption><span>Without trade</span><strong id="livingB"></strong></figcaption><canvas id="viewB" width="800" height="800" aria-label="Copy of the orchard with trading disabled"></canvas><div id="totalsB"></div></figure>
+<div class="transport"><button id="watch" class="on">▶ Play</button><input type="range" min="60" max="180" value="60" id="scrub" aria-label="Orchard turn"><output id="moment">60 / 180</output><button id="finish">End</button></div>
+<div class="key"><span><i></i>Grain grower</span><span><i></i>Herbalist</span><span><i></i>Apple</span><span>↔ Trade</span></div>
+</div>
+<aside>
+<div class="guidebar"><small id="trialName">TRIAL 01 / 12</small><button id="another">Next trial →</button></div>
+<svg viewBox="0 0 286 112" aria-hidden="true"><use href="#sprout" transform="translate(47 102) scale(.57)" color="#ffc36a"/><use href="#sprout" transform="translate(239 102) scale(-.57 .57)" color="#89ded1"/>
+<g stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M93 48Q134 26 193 45l-9 -10m9 10l-13 3" stroke="#ffcf79"/><path d="M193 72Q141 90 93 72l9 -4m-9 4l7 9" stroke="#86eadd"/>
+<path d="M138 28l10 -20m-7 14q-12 -3 -6 -11q8 6 6 11q4 -9 12 -5q-2 7 -12 5" fill="#ffbf56" stroke="#ffdb85"/>
+<path d="M142 107l1 -13m0 7q-12 2 -12 -10q13 0 12 10q0 -12 13 -13q0 12 -13 13" fill="#72d0a2" stroke="#aceac8"/></g></svg>
+<h3>Why trade matters</h3>
+<p>One grain and one herb make a meal worth <strong>6 energy</strong>. Each family produces just one ingredient. Trading lets both families cook.</p>
+<div id="inspector"><small id="eventTime"></small><p id="eventText"></p></div>
+<button id="first">Show the first trade →</button>
+</aside></div>
+<div id="evidence">
+<div><small>RESULTS &nbsp; / &nbsp; TURN 180</small><h3 id="finding"></h3><p id="explain"></p><p>Trading unlocks extra food by design. These trials measure how much that rule changes survival in EDEN. They don’t establish a universal benefit of trading.</p><a href="#research">Run another experiment ↓</a></div>
+<div><div class="guidebar"><small>CREATURES ALIVE AT THE END</small><span>Choose a trial to replay</span></div><div id="trialRows"></div><div class="key"><span><i></i>With trade</span><span><i></i>Without trade</span></div></div>
+</div>
+</div>
+<div id="sandbox">
+<small>FREE PLAY &nbsp; / &nbsp; YOUR OWN EXPERIMENT</small>
+<div class="between"><h2>Change a rule yourself</h2><div class="row"><button id="play">Pause</button><button id="step">Step</button><button id="speed">1×</button><button id="reset">Restart</button><button id="new">New seed</button></div></div>
+<p>This is a separate live orchard. Pick a creature to see its family. Lines show encounters. The map runs in your browser, starting with a neural network trained on an RTX 3050.</p>
 <div class="lab"><div><div class="between"><small id="time"></small><small id="weather"></small></div><canvas id="map" width="800" height="800" aria-label="Live orchard with selectable creatures"></canvas>
 <div class="between"><span>🍎 Fruit &nbsp; · &nbsp; Mint line = trade</span><span id="food"></span></div></div>
 <div><div class="numbers" id="counts"></div>
@@ -71,7 +99,7 @@
 <div id="fork"><h3>Fork this world</h3><p>Keep the original running and watch a copy with one change. Both start with the same memories, fruit, families and weather schedule.</p>
 <div class="row"><select id="rule" aria-label="Change in copy"><option value="trade">Disable barter</option><option value="signals">Disable shared caches</option><option value="memory">Ignore memories</option><option value="drought">60-turn drought</option><option value="soil">Exhaust new soil after four harvests</option><option value="same">No change · replay check</option></select><button id="split">Fork now ↗</button><button id="close" hidden>Discard copy</button></div>
 <div id="comparison" hidden><div class="dual"><div><small>ORIGINAL</small><canvas id="left" width="800" height="800"></canvas><div id="a"></div></div><div><small id="intervention"></small><canvas id="right" width="800" height="800"></canvas><div id="b"></div></div></div><p id="diff"></p><small>POPULATION SINCE THE SPLIT &middot; GREEN ORIGINAL / GOLD COPY</small><svg id="history" viewBox="0 0 800 128" preserveAspectRatio="none"><path d="M0 4H800M0 64H800M0 124H800" stroke="#577768" stroke-dasharray="5 6"/><g stroke-width="3" fill="none"><polyline id="curveA" stroke="#baf495"/><polyline id="curveB" stroke="#ffc172" stroke-dasharray="7 4"/></g></svg></div></div>
-</div></section>
+</div></div></section>
 <section class="wrap" id="research"><small>03 &nbsp; / &nbsp; RESEARCH ASSISTANT</small><h2>What does the evidence say?</h2>
 <p>A small prediction model estimates the next 40 turns. The experiment runner tests a rule across fresh worlds. Both run locally, with no external AI service.</p>
 <div class="duo"><article><small>LIVE FORECAST</small><div id="prediction">Fitting the model…</div><div id="validation"></div><hr><small>OBSERVATION</small><p id="insight"></p><button id="suggest">Test this observation</button></article>
@@ -80,5 +108,5 @@
 <div id="bars"></div><button id="save" hidden>Download results ↓</button></article></div>
 <details><summary>What is learned and what did we design?</summary><p>The movement network was trained by varying its weights and scoring individual foraging. Each descendant inherits mutations. Signal meanings update from joint success. Memory scores, partner choice, barter, reproduction and seasonal rules are programmed. The art is illustrative. There is no simulated housing, money or human language.</p><p>The forecast uses seven nearby examples from 24 separate training worlds. Validation uses six unseen seeds. It represents ordinary conditions, so rare late states and altered rules may be poorly predicted. Paired differences describe this model, not human societies.</p></details></section>
 <footer class="wrap" id="archive"><small>04 &nbsp; / &nbsp; FIELD STUDIES</small><h2>Explore the earlier worlds</h2><div class="row"><a href="lab.html">Signal lab ↗</a><a href="sharing.html">GPU training replay ↗</a><a href="survival.html">Family tree ↗</a><a href="https://github.com/PrashleshPratapSingh/eden">Source &amp; methods ↗</a></div></footer>
-<script src="policy.js"></script><script src="orchard.js"></script><script src="survival.js"></script><script src="society.js"></script><script src="research.js"></script><script src="lab.js"></script>
+<script src="policy.js"></script><script src="orchard.js"></script><script src="survival.js"></script><script src="society.js"></script><script src="research.js"></script><script src="lab.js"></script><script src="guide.js"></script>
 </body></html>
