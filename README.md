@@ -4,6 +4,16 @@
 
 [First experiment](#experiment-01--grove-signals) · [Run locally](#run-locally) · [System architecture](ARCHITECTURE.md) · [Raw results](results.json)
 
+## v0.4 | Survival and inheritance
+
+[Open the survival lab](https://prashleshpratapsingh.github.io/eden/survival.html) or open survival.html locally alongside policy.js, orchard.js and survival.js.
+
+Can a population survive seasonal scarcity? Watch eight founders pass mutated neural weights, size and lifespan to their offspring. Select a creature, inspect its relatives and compare population history with different soil rules. At 16x playback, a year takes about six seconds.
+
+For a controlled comparison restart seed 1 with renewable soil and compare both runs at turn 800. Leave drought off, then try imposing it at the same turn while paused. The model has no immigration or spontaneous births. Exhaustible soil guarantees eventual extinction.
+
+Run `node --test orchard.test.js survival.test.js` to check both worlds. GPU training remains in study 03. This browser experiment evolves individual copies of that policy through differential reproduction.
+
 ## v0.3 · Can kindness evolve?
 
 [Download the project](https://github.com/PrashleshPratapSingh/eden/archive/refs/heads/main.zip), extract it and open **index.html**. Keep orchard.js and policy.js beside it. Choose **Replay learning** to watch eight agents change across 61 saved checkpoints. No GPU is needed to explore.

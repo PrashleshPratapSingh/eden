@@ -2,6 +2,16 @@
 
 [Project overview](README.md) / Architecture
 
+## v0.4 | Survival
+
+[Habitat](survival.js) extends the orchard with stable lineage IDs separate from ephemeral action indices. The 300-generation checkpoint seeds eight individuals. Each founder and child receives independent uniform mutations of up to 0.12 per weight, clipped to [-3, 3]. No gradient updates occur during life.
+
+Each turn resolves the original policy actions, applies energy costs and harvests, attempts seasonal regrowth, removes the dead and then allows surviving adults to bud. Death is assessed after eating. Body size s ranges from 0.6 to 1.5 and lifespan L from 125 to 275. An apple adds 8 + 5s. A turn costs 0.55 + 0.42s squared + 0.001(L - 125), where only s is squared. Children vary by up to 0.08 in size and 12 turns of lifespan. At least 32 turns after birth or the previous birth, parents with 84 energy can spend 44 to create a child with 38 in a free adjacent cell. Population cap 48.
+
+Each 80-turn season offers 2.6, 1.8, 1.25 or 0.55 expected random planting attempts per turn respectively, capped at 38 fruit. Occupied and resting cells reject planting. Tiles rest for 30 turns after harvest. Limited soil retires after four harvests. The optional drought suppresses 60 growth phases.
+
+[Viewer](survival.html) keeps birth links and population history in tab memory. Restarting discards the archive. Seeded repeats require identical interventions. Interventions alter later random draws, so a paired seed does not isolate all sources of variation. Trait changes can reflect chance as well as selection.
+
 ## v0.3 · Learning to forage
 
 ~~~mermaid

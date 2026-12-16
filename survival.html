@@ -1,0 +1,161 @@
+﻿<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EDEN · Survival lab</title>
+<style>
+*{box-sizing:border-box}body{background:#faf8ed;color:#153e31;font:16px/1.55 system-ui;margin:auto;width:min(1180px,94%);padding-bottom:68px}
+header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{padding:18px 0;border-bottom:1px solid #cedac6}a{color:inherit;text-decoration:none}header a:first-child{font:bold 36px Georgia;letter-spacing:-2px}
+h1,h2{font:normal clamp(38px,5vw,72px)/1.06 Georgia;letter-spacing:-.045em;margin:12px 0}
+h1 em{color:#558153}h2{font-size:30px}p{max-width:71ch;color:#425d50;margin:12px 0}
+small{font:600 12px monospace;letter-spacing:1px}button,select{cursor:pointer;background:#fffdf3;border:1px solid #b9cbb7;border-radius:24px;color:inherit;padding:9px 15px;font:500 14px system-ui}
+button:hover,button:focus-visible{outline:2px solid #85b473}button:disabled{opacity:.5;cursor:default}
+#go,.dark{background:#163e33;color:white}.intro{margin:34px 0 22px}
+nav{padding:14px 0;justify-content:start}main{display:grid;grid-template-columns:1fr .76fr;gap:18px;align-items:start}
+article{border:1px solid #d6ddc9;border-radius:24px;background:#fffdf6;padding:20px;margin-bottom:14px}
+.dark{padding:15px;border:0}.dark small{color:#d1f4b0}.dark .row{padding:4px 5px 13px}
+canvas{width:100%;display:block;border-radius:14px;cursor:pointer}
+.caption{font-size:13px;color:#dae7da;margin:12px 6px 2px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:#ebf1d9}
+b{display:block;font:normal 32px Georgia}#who{background:#efeaf9}
+#timeline{width:100%;display:block;height:116px;margin-top:10px}
+#journal{line-height:1.8;font-size:14px}.badge{display:inline-block;width:13px;height:13px;border-radius:100%;border:1px solid #324f3f;margin-right:6px}
+#tree{overflow:auto;max-height:390px;padding:8px}#tree button{background:var(--tint);color:#172e29;border-color:#345941;white-space:nowrap;padding:6px 12px}
+#tree .dead{background:#f9f6ec;color:#67746e;border-style:dashed}#tree .picked{box-shadow:0 0 0 3px #274737}
+#tree ul{list-style:none;padding-left:25px;margin:2px 0 0 16px;border-left:1px solid #a7b7a0}
+#tree li{width:max-content;padding:4px 0}#tree li:before{content:"";display:inline-block;width:23px;border-top:1px solid #a7b7a0;vertical-align:middle;margin-left:-25px}
+#family{margin:14px 0}#who p,#family,.note{font-size:14px}#end{background:#fce2ba;padding:15px;border-radius:14px}
+#sketch{width:190px}details{padding:14px 0;border-block:1px solid #bdceb8}summary{cursor:pointer}
+@media(max-width:940px){#sketch{display:none}article{padding:13px}.stats small{font-size:10px}button,select{padding:8px 11px}main{gap:12px;grid-template-columns:1fr .9fr}}
+@media(max-width:735px){main{display:block}#go{min-width:80px}header{font-size:14px}nav{gap:6px}.intro{margin:25px 0 8px}h1{font-size:43px}nav button,select{font-size:13px}.stats small{font-size:11px}}
+</style>
+<header><a href="index.html">✳ eden</a><a href="#ancestry">Family tree ↓</a><a href="index.html#lab">Sharing study ↗</a></header>
+<div class="row intro"><div><small>FIELD STUDY 04 &nbsp; / &nbsp; SURVIVAL</small>
+<h1>Which families <em>survive?</em></h1>
+<p>Eight founders search for apples. Well-fed creatures have offspring that inherit slightly different brains and bodies. Watch their family lines grow or disappear as the seasons turn.</p></div>
+<svg id="sketch" viewBox="0 0 200 148" aria-hidden="true"><ellipse fill="#e4ebc7" cx="100" cy="120" rx="93" ry="18"/>
+<defs><g id="pet" stroke="#213e32" stroke-width="3" stroke-linecap="round"><path d="M0 0Q-58 0 -43 -46Q-34 -82 0 -83Q40 -83 46 -41Q57 0 0 0Z" fill="currentColor"/><path d="M0 -82Q-25 -80 -28 -106Q-4 -105 0 -82Q0 -112 27 -115Q22 -90 0 -90" fill="#9ccb61"/><path d="M-4 -44v6m21 -6v6" stroke-width="6"/><path d="M2 -29q6 5 10 0" fill="none"/></g></defs>
+<use href="#pet" transform="translate(61 116)" color="#ffbb70"/><use href="#pet" transform="translate(146 126) scale(-.62 .62)" color="#f5a269"/><path d="M125 44C90 14 122 12 126 23C137 8 158 20 125 44Z" fill="#f0836a" stroke="#254737" stroke-width="2"/></svg></div>
+<nav><button id="go">Pause</button><button id="one">Step</button><button id="rate">1×</button><button id="reset">Restart</button><button id="fresh">New seed</button>
+<select id="soil" aria-label="Soil mode"><option value="limited">Exhaustible soil</option><option value="renew">Renewable soil</option></select><button id="dry">Start drought</button></nav>
+<div id="end" hidden></div>
+<main><div>
+<article class="dark"><div class="row"><small id="season"></small><small id="tick"></small></div>
+<canvas id="field" width="960" height="960" aria-label="Living orchard with selectable creatures"></canvas>
+<div class="caption">Select a creature to follow its family. Red apples restore energy. Brown crosses mark exhausted ground.</div></article>
+<article><small>POPULATION HISTORY</small><svg id="timeline" viewBox="0 0 500 120" preserveAspectRatio="none">
+<path d="M0 10H500M0 60H500M0 110H500" stroke="#d6ddc9" stroke-dasharray="4 6"/>
+<g fill="none" stroke-width="3"><polyline id="pop" stroke="#207556"/><polyline id="fruit" stroke="#c56632"/><polyline id="lines" stroke="#8461b0"/></g></svg>
+<div class="row"><span style="color:#207556">● Living</span><span style="color:#a44919">● Fruit</span><span style="color:#7146a5">● Families</span></div><p class="note" id="scale"></p></article>
+</div><div><article class="stats" id="stats"></article>
+<article id="who"></article>
+<article><small>FIELD NOTES</small><div id="journal"></div></article>
+<article><small>TRY AN EXPERIMENT</small><p id="soilInfo"></p><p class="note">Switch soil to restart the same seed. Compare the population at turn 800. A drought blocks all new fruit for 60 turns.</p></article>
+</div></main>
+<article id="ancestry"><small>LINEAGE ARCHIVE</small><h2>From one sprout to a family</h2>
+<p>Each indent marks a birth. Dashed outlines mark creatures that died. Select any relative to inspect it, including past generations.</p>
+<div class="row"><select id="familyList" aria-label="Founder"></select><button id="parent">Select parent</button><a href="#field">Back to orchard ↑</a></div>
+<div id="family"></div><div id="tree"></div></article>
+<details><summary>What is learned, inherited and fixed?</summary>
+<p>The starting point is the neural network trained in study 03. Each founder has different weights. Children inherit their parent’s 40 weights, body size and lifespan with small random changes. Brains stay fixed during life. Surviving and reproducing determines which variants persist.</p>
+<p>A bigger body gets more energy per apple but costs more to sustain. Longer lifespans also cost energy. With at least 84 energy, an open neighboring tile and 32 turns since birth or reproduction, a parent spends 44 energy to create a child with 38. Population is capped at 48. Energy depletion and old age both end a life.</p>
+<p>Each season lasts 80 turns. Spring offers the most growth attempts and winter the fewest. Because exhaustible soil limits total food, eventual extinction there is built into the experiment. A surviving family in one run could simply be lucky.</p></details>
+<script src="policy.js"></script><script src="orchard.js"></script><script src="survival.js"></script>
+<script>
+const el=id=>document.getElementById(id),ctx=el("field").getContext("2d");
+let seed=1,world,chosen,root,playing=true,rate=1,phase=0,last=performance.now(),version="";
+const title=a=>names[a.root]+" #"+a.uid;
+const badge=a=>'<i class="badge" style="background:'+colors[a.root]+'"></i>'+title(a);
+function start(){
+  world=new Habitat(seed,edenModel.weights);
+  world.renewable=el("soil").value==="renew";
+  phase=0;version="";playing=true;chosen=root=0;
+  el("soilInfo").textContent=world.renewable?"Every harvested tile can regrow after 30 turns.":"After four harvests, a tile never regrows. Otherwise it rests for 30 turns.";
+  report();
+}
+function select(uid){
+  chosen=uid;root=world.archive[uid].root;version="";report();
+}
+function branch(a){
+  const kids=a.children.map(id=>branch(world.archive[id])).join("");
+  return '<li><button data-id="'+a.uid+'" class="'+(a.died?"dead ":"")+(chosen===a.uid?"picked":"")+'" style="--tint:'+colors[a.root]+'">'+title(a)+' · G'+a.generation+'</button>'+(kids?"<ul>"+kids+"</ul>":"")+"</li>";
+}
+function report(){
+  const w=world,a=w.archive[chosen],alive=w.agents.length;
+  if(!alive)playing=false;
+  el("end").hidden=!!alive;
+  el("end").textContent="Extinct at turn "+w.tick+". Try another seed or switch soil. The whole family archive is still here.";
+  el("go").textContent=playing?"Pause":"Play";
+  el("go").disabled=el("one").disabled=!alive;
+  el("dry").disabled=w.drought||!alive;
+  el("dry").textContent=w.drought?"Drought · "+(w.dryUntil-w.tick):"Start drought";
+  el("season").textContent=["SPRING","SUMMER","AUTUMN","WINTER"][w.season]+" / YEAR "+(1+Math.floor(w.tick/320));
+  el("tick").textContent="SEED "+seed+" · TURN "+w.tick;
+  el("stats").innerHTML=["Living","Births","Deaths","Families"].map((s,i)=>"<div><small>"+s+"</small><b>"+[alive,w.births,w.deaths,w.history.at(-1)[3]][i]+"</b></div>").join("");
+  const info=badge(a)+" · Generation "+a.generation+" · "+a.action;
+  const detail="Born "+a.born+(a.died?" · Died "+a.died:"")+" · "+a.children.length+(a.children.length===1?" child":" children")+" · "+a.eaten+" apples";
+  el("who").innerHTML='<small>INDIVIDUAL</small><h2>'+badge(a)+'</h2><p>G'+a.generation+" · "+a.action+" · "+Math.ceil(a.energy)+" energy<br>"+detail+"</p><p>Size "+a.size.toFixed(2)+" · Cost "+a.cost.toFixed(2)+" / turn<br>Age "+((a.died??w.tick)-a.born)+" of "+a.lifespan+' turns</p><a href="#ancestry">Explore family ↓</a>';
+  el("family").innerHTML=info+"<br>"+detail;
+  el("journal").innerHTML=w.log.slice(0,5).map(([t,id,m])=>"<div>"+t+" · "+badge(w.archive[id])+" · "+m+"</div>").join("")||"Eight founders arrived. First births possible at turn 32.";
+  const key=[w.births,w.deaths,chosen].join("-");
+  if(key!==version){
+    version=key;
+    el("familyList").innerHTML=names.map((name,i)=>'<option value="'+i+'">'+name+" · "+w.agents.filter(b=>b.root===i).length+" living</option>").join("");
+    el("familyList").value=root;
+    el("parent").disabled=a.parent===null;
+    el("tree").innerHTML="<ul>"+branch(w.archive[root])+"</ul>";
+  }
+  const stride=Math.max(1,Math.ceil(w.history.length/400));
+  const data=w.history.filter((v,i)=>i%stride===0||i===w.tick);
+  ["pop","fruit","lines"].forEach((id,i)=>el(id).setAttribute("points",data.map(r=>[r[0]*500/Math.max(1,w.tick),110-r[i+1]*2]).join(" ")));
+  el("scale").textContent="Turns 0–"+w.tick+" · Scale 0–50 · "+w.food.size+" apples now";
+}
+el("familyList").onchange=e=>select(+e.target.value);
+el("tree").onclick=e=>{if(e.target.dataset.id!==undefined)select(+e.target.dataset.id)};
+el("parent").onclick=()=>select(world.archive[chosen].parent);
+el("go").onclick=()=>{playing=!playing;report()};
+el("one").onclick=()=>{playing=false;world.step();phase=1;report()};
+el("fresh").onclick=()=>{seed++;start()};
+el("reset").onclick=el("soil").onchange=start;
+el("dry").onclick=()=>{world.dryUntil=world.tick+60;report()};
+el("rate").onclick=()=>{rate=rate===1?4:rate===4?16:1;el("rate").textContent=rate+"×"};
+const x=p=>p%16*60+30,y=p=>(p>>4)*60+30;
+const dot=(u,v,r,color)=>{ctx.beginPath();ctx.arc(u,v,r,0,7);ctx.fillStyle=color;ctx.fill()};
+const positions=new Map();
+el("field").onclick=e=>{
+  const f=960/e.target.clientWidth;
+  for(const [uid,[u,v]] of positions)if(Math.hypot(e.offsetX*f-u,e.offsetY*f-v)<32){select(uid);break}
+};
+function frame(now){
+  if(playing){
+    phase+=Math.min(100,now-last)*rate/320;
+    if(phase>=1){
+      while(phase>=1){world.step();phase--}
+      if(!world.agents.length)phase=1;
+      report();
+    }
+  }
+  last=now;
+  ctx.fillStyle=world.drought?"#654940":["#305844","#43613c","#665334","#345562"][world.season];
+  ctx.fillRect(0,0,960,960);
+  for(let p=0;p<256;p++){
+    const u=x(p),v=y(p);
+    ctx.fillStyle=p%2===(p>>4)%2?"#ffffff08":"#00000008";
+    ctx.fillRect(u-29,v-29,58,58);
+    if(world.barren.get(p)===Infinity){
+      ctx.fillStyle="#bc8a6d";ctx.font="28px system-ui";ctx.fillText("×",u-11,v+10);
+    }else if(world.food.has(p)){
+      dot(u,v,14,"#542e29");dot(u,v-1,12,"#ff805b");dot(u-4,v-5,4,"#ffd698");dot(u+5,v-15,5,"#bfea72");
+    }else if(p%3===0){dot(u-4,v,3,"#ffffff26");dot(u+3,v-5,2,"#ffffff35")}
+  }
+  positions.clear();
+  for(const a of world.agents){
+    const t=Math.min(1,phase*1.4),u=x(a.prev)*(1-t)+x(a.p)*t,v=y(a.prev)*(1-t)+y(a.p)*t;
+    const r=(13+a.size*7)*Math.min(1,.65+(world.tick-a.born)/40);
+    positions.set(a.uid,[u,v]);
+    dot(u,v+6,r+2,"#0c252669");dot(u,v,r+3,a.uid===chosen?"white":"#103730");dot(u,v,r,colors[a.root]);
+    for(const sign of [-1,1]){dot(u+sign*r*.3,v,3,"#15352a");dot(u+sign*4,v-r-2,5,"#bfe676")}
+    ctx.fillStyle="#132720";ctx.fillRect(u-18,v+r+4,36,4);
+    ctx.fillStyle=a.energy<25?"#ff9579":"#cced87";ctx.fillRect(u-18,v+r+4,a.energy*.36,4);
+  }
+  requestAnimationFrame(frame);
+}
+start();requestAnimationFrame(frame);
+</script></html>

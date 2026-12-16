@@ -33,7 +33,7 @@ class Orchard {
     this.log.length=Math.min(6,this.log.length);
   }
   probabilities(a){
-    const w=this.weights, probs=Array(9).fill(0);
+    const w=a.weights??this.weights, probs=Array(9).fill(0);
     probs[8]=1;
     for(let d=0;d<4;d++){
       const q=next(a.p,d),b=this.agents.find(b=>b.p===q);
@@ -83,9 +83,9 @@ class Orchard {
         if(a.p!==a.prev&&!busy.has(a))a.action="Moving";
       }
       a.trail=[a.p,...a.trail.slice(0,6)];
-      a.energy=Math.max(0,a.energy-1);
+      a.energy=Math.max(0,a.energy-(a.cost??1));
       if(this.food.delete(a.p)){
-        a.energy=Math.min(100,a.energy+12);a.eaten++;this.meals++;
+        a.energy=Math.min(100,a.energy+(a.nutrition??12));a.eaten++;this.meals++;
         a.action="Eating";this.record(a,"found fruit");
       }
     });
