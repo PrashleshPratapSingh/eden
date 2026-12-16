@@ -1,8 +1,43 @@
-# EDEN
+# EDEN | A living world of artificial societies
 
-**An artificial life lab for studying foraging, cooperation and communication.**
+[Open EDEN](https://prashleshpratapsingh.github.io/eden/) · [Run a paired study](https://prashleshpratapsingh.github.io/eden/#research) · [Methods](ARCHITECTURE.md)
 
-[First experiment](#experiment-01--grove-signals) · [Run locally](#run-locally) · [System architecture](ARCHITECTURE.md) · [Raw results](results.json)
+What helps a small society survive? Follow eight founders, copy the entire world, change one rule and watch the populations diverge.
+
+## v1.0 · Quick tour
+
+1. Enter the orchard. Select an individual to see its genealogy, inventory and most familiar partners.
+2. Open **Signals** to watch a two-symbol code develop, then **Market** to inspect barter and meals.
+3. Fork at any turn. Disable barter, shared caches or memory, impose a drought, exhaust soil or choose the no-change check.
+4. Use the research assistant to forecast the original population, test a suggested hypothesis over 12 matched pairs and export the differences as CSV.
+
+| Milestone | What runs in your browser |
+| --- | --- |
+| v0.5 | Partner memory, trust scores and a recent encounter log |
+| v0.6 | Cooperative searches with learned signals and a shared code |
+| v0.7 | Inherited occupations, goods, fixed barter and meal preparation |
+| v0.8 | Independent snapshots, interventions, side-by-side replay and population curves |
+| v0.9 | Nearest-neighbor forecasts, model validation and repeatable paired studies |
+| v1.0 | Illustrated observatory integrating those features with the earlier experiments |
+
+### Reproduce locally
+
+Download the repository and run the following from its root. Visit http://127.0.0.1:8765/ in a modern browser. The site is static. Its research worker runs on your computer. No API key or GPU is needed to explore.
+
+~~~sh
+python -m http.server 8765 --bind 127.0.0.1
+~~~
+
+Run the test suite with Node 22+ and Python 3.12 after installing requirements.txt.
+
+~~~sh
+node --test orchard.test.js survival.test.js society.test.js
+python -m unittest
+~~~
+
+### A result to try yourself
+
+At turn 180 the original worlds averaged 23.50 living creatures. Disabling barter at turn 60 yielded 19.08 across the same 12 seeds. The effect includes the extra energy designed into meal preparation. These are simulated outcomes. The agents learn signals, while partner matching, barter and reproduction follow explicit rules. See [the architecture](ARCHITECTURE.md) for assumptions.
 
 ## v0.4 | Survival and inheritance
 
@@ -16,7 +51,7 @@ Run `node --test orchard.test.js survival.test.js` to check both worlds. GPU tra
 
 ## v0.3 · Can kindness evolve?
 
-[Download the project](https://github.com/PrashleshPratapSingh/eden/archive/refs/heads/main.zip), extract it and open **index.html**. Keep orchard.js and policy.js beside it. Choose **Replay learning** to watch eight agents change across 61 saved checkpoints. No GPU is needed to explore.
+[Download the project](https://github.com/PrashleshPratapSingh/eden/archive/refs/heads/main.zip), extract it and open **sharing.html**. Keep orchard.js and policy.js beside it. Choose **Replay learning** to watch eight agents change across 61 saved checkpoints. No GPU is needed to explore.
 
 The agents choose moves, waiting or giving a neighbor five energy. Each agent scores on its own fruit and energy. There is no automatic sharing and no cooperation bonus. They use one shared neural policy trained by evolution strategies.
 
@@ -37,7 +72,7 @@ python -m pip install -r requirements.txt nvidia-cuda-nvrtc-cu12==12.8.93
 python -m http.server 8765 --bind 127.0.0.1
 ~~~
 
-Open [the local orchard](http://127.0.0.1:8765/) and select **Follow latest**. From a second terminal with the same environment run
+Open [the local orchard](http://127.0.0.1:8765/sharing.html) and select **Follow latest**. From a second terminal with the same environment run
 
 ~~~sh
 python train.py --seed 7 --worlds 2048 --generations 300 --delay 0.65

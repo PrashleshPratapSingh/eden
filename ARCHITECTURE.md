@@ -2,6 +2,47 @@
 
 [Project overview](README.md) / Architecture
 
+## v1.0 · Civilization laboratory
+
+~~~mermaid
+flowchart LR
+  Policy[GPU checkpoint] --> Habitat[Seasonal life cycle]
+  Habitat --> Original[Society]
+  Original --> Snapshot[Structured clone]
+  Snapshot --> Variant[Intervention]
+  Original --> View[Live maps and comparison]
+  Variant --> View
+  Original --> Features[Current observation]
+  Worker[Independent worker worlds] --> Model[Seven-neighbor model]
+  Features --> Model
+  Model --> Forecast[40-turn forecast]
+  Worker --> Pairs[12 paired trials and CSV]
+~~~
+
+[Society](society.js) extends Habitat. [The interface](lab.js) renders a seeded world with local, in-memory state. Restarting discards that run. The GPU-trained movement policy is inherited and mutated. The social layer adds separate learning and rules.
+
+### v0.5 · Memory
+
+Every third turn, before movement, agents form disjoint pairs within Manhattan distance two. Prefer the highest trust partner with ID tie-breaking. Trust starts at 0.5 and moves 25% toward 1 after a helpful encounter or 0 otherwise. Each individual keeps six recent notes and per-partner aggregates. The memory intervention disables updates and trust ranking. Partner scores are not a neural model of human trust.
+
+### v0.6 · Signaling
+
+A scout observes one of two hidden caches and emits a symbol. A receiver sees only the symbol. Separate population-wide tables start at zero, explore with probability 0.1, break ties randomly and move 22% toward the shared binary outcome. A hit gives each 2 energy capped at 100. A miss costs up to 0.5. This contact task is mandatory when enabled. Turning it off removes the entire resource opportunity. It does not isolate the value of signaling alone.
+
+### v0.7 · Barter
+
+Founder ID parity assigns grain or herb specialization. Founders start with two units, children with none. Harvesting yields a specialty unit in addition to ordinary food. Complementary partners with at least two of their own product swap one unit each. One matched pair becomes six energy if capacity permits. Skills are inherited and exchange rates fixed.
+
+### v0.8 · Forks
+
+Structured cloning preserves internal references and isolates the copy, including its neural weights, memory, goods, seed and seasonal state. Growth uses common calendar-indexed draws with seasonal rates 2.1, 1.3, 0.95 and 0.4. Other random draws can diverge as behavior changes. Drought blocks 60 turns of growth. Soil starts renewable. Limited soil retires tiles when a new harvest brings the lifetime total to four or more. The no-change intervention tests deterministic replay.
+
+### v0.9 · Research assistant
+
+[Worker](scientist.js) and [analysis](research.js) fit a seven-neighbor regressor using seed 501 through 524. Every 40 turns for the first 400 turns, record normalized population, fruit, average energy, season, remaining founder count, average trade count and season phase. Predict population 40 turns later by mean of nearest neighbors in Euclidean distance. On seeds 801 through 806 the mean absolute error was 1.64 versus 4.22 for persistence, across 60 correlated snapshots. Later states can fall outside the training distribution.
+
+Rule-based prompts use current food, searches and meals. The assistant tests a selected intervention at turn 60 on seeds 101 through 112 and reports population differences at turn 180. Trials run separately from live worlds. The dashboard reports descriptive comparisons, not significance tests. A local fallback runs on the main thread without worker support.
+
 ## v0.4 | Survival
 
 [Habitat](survival.js) extends the orchard with stable lineage IDs separate from ephemeral action indices. The 300-generation checkpoint seeds eight individuals. Each founder and child receives independent uniform mutations of up to 0.12 per weight, clipped to [-3, 3]. No gradient updates occur during life.
