@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EDEN · Orchard observatory</title>
+<style>
+*{box-sizing:border-box}body{background:#0b1415;color:#e9f1e7;font:15px system-ui;margin:0 auto;max-width:1150px;padding:22px}
+header,section,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{border-bottom:1px solid #30423f;padding-bottom:16px}strong{letter-spacing:5px;font-size:21px}
+small,time{font:12px monospace;letter-spacing:1px;color:#99b4ac}h1{font:normal 36px Georgia;margin:18px 0}
+button{background:#1a2b2a;color:inherit;border:1px solid #354c47;border-radius:9px;padding:9px 13px;cursor:pointer;font:inherit}
+button:hover,button.active{background:#304942}#pause{background:#c4f491;color:#122317;min-width:82px}
+main{display:grid;grid-template-columns:minmax(0,1fr) 325px;gap:23px}
+canvas{width:100%;display:block;border-radius:18px;cursor:crosshair;touch-action:manipulation}
+article{background:#122120;border:1px solid #283c38;border-radius:16px;padding:16px;margin-bottom:12px}
+b{display:block;font:26px Georgia;color:#d2efa5;margin-top:4px}h2{font-size:15px;margin:0 0 12px}
+.agent{display:grid;grid-template-columns:12px 55px 1fr 27px 76px;align-items:center;gap:6px;width:100%;text-align:left;padding:7px 4px;font-size:13px;background:none;border-color:transparent}
+i{width:10px;height:10px;display:inline-block;border-radius:50%}meter{width:100%;accent-color:#a6df92}
+em{font-style:normal;font-size:12px;color:#b8cac2;text-align:right}
+p{color:#adc3bb;line-height:1.6;font-size:13px}#feed{font-size:13px;line-height:2;min-height:134px}
+#feed time{margin-right:10px}.key{margin-top:12px;font-size:13px;color:#c0d4ca}
+@media(min-width:710px) and (max-width:950px){
+body{padding:12px}main{grid-template-columns:1fr 256px;gap:12px}article{padding:10px}
+.agent{grid-template-columns:10px 44px 1fr 21px 70px;font-size:12px;gap:3px;padding:5px 1px}
+h1{font-size:28px}b{font-size:21px}small{font-size:11px}button{padding:7px 9px}
+}
+@media(max-width:709px){main{grid-template-columns:1fr}body{padding:12px}nav{margin-bottom:12px;gap:5px}button{padding:8px}h1{font-size:29px}}
+</style>
+<header><strong>✳ EDEN</strong><small>FIELD LAB &nbsp; / &nbsp; 02 &nbsp; · &nbsp; ORCHARD</small><small id="clock" aria-live="off"></small></header>
+<section><h1>Life in the orchard</h1><nav>
+<button id="pause">Pause</button><button id="step">Step</button><button id="speed">1×</button><button id="reset">Restart</button><button id="new">New seed</button>
+</nav></section>
+<main><div>
+<canvas width="960" height="960" aria-label="Live orchard. Select an agent or click an empty tile to plant fruit."></canvas>
+<section class="key"><span style="color:#ffd176">● Fruit</span><span style="color:#8bf6db">↗ Energy gift</span><span style="color:#ffa894">◎ Yield</span><span>Click open ground to plant</span></section>
+<p>Select a forager to reveal its local view and recent path. Select again to clear. Rule-based agents share energy with neighbors and detour after competing for the same tile.</p>
+</div><aside>
+<article><section><div><small>HARVESTS</small><b id="meals"></b></div><div><small>GIFTS</small><b id="gifts"></b></div><div><small>YIELDS</small><b id="yields"></b></div></section></article>
+<article><h2>Foragers &nbsp; <small>ENERGY / 100</small></h2><div id="agents"></div></article>
+<article><h2>Field notes</h2><div id="feed"></div></article>
+</aside></main>
+<script src="orchard.js"></script>
+<script>
+const $=id=>document.getElementById(id),canvas=document.querySelector("canvas"),c=canvas.getContext("2d");
+let seed=1,w=new Orchard(seed),selected=-1,rate=1,running=true,phase=0,last=performance.now();
+function report(){
+  $("clock").textContent="SEED "+seed+"  /  TICK "+w.tick;
+  for(const k of ["meals","gifts","yields"])$(k).textContent=w[k];
+  $("feed").innerHTML=w.log.map(([t,i,msg])=>'<div><time>'+t+'</time><span style="color:'+colors[i]+'">'+names[i]+'</span> '+msg+'</div>').join("")||"Watching the first steps…";
+  for(const a of w.agents){
+    const el=$("a"+a.id);
+    el.className="agent"+(selected===a.id?" active":"");
+    el.innerHTML='<i style="background:'+colors[a.id]+'"></i>'+names[a.id]+'<meter max="100" value="'+a.energy+'"></meter>'+Math.round(a.energy)+'<em>'+a.action+'</em>';
+  }
+}
+function select(i){selected=selected===i?-1:i;report()}
+names.forEach((n,i)=>{
+  const button=document.createElement("button");button.id="a"+i;button.onclick=()=>select(i);$("agents").append(button);
+});
+function play(value){running=value;$("pause").textContent=value?"Pause":"Play"}
+$("pause").onclick=()=>play(!running);
+$("step").onclick=()=>{play(false);w.step();phase=.999;report()};
+$("speed").onclick=()=>{rate=rate===4 ? .5 : rate*2;$("speed").textContent=rate+"×"};
+function reset(){w=new Orchard(seed);phase=0;selected=-1;report()}
+$("reset").onclick=reset;
+$("new").onclick=()=>{seed++;reset()};
+canvas.onclick=e=>{
+  const unit=canvas.clientWidth/16,p=Math.floor(e.offsetX/unit)+16*Math.floor(e.offsetY/unit);
+  const a=w.agents.find(a=>a.p===p||a.prev===p&&phase<.4);
+  if(a)select(a.id);else if(p>=0&&p<256)w.food.add(p);
+};
+const X=p=>30+p%16*60,Y=p=>30+(p>>4)*60;
+function dot(x,y,r,color){
+  c.fillStyle=color;c.beginPath();c.arc(x,y,r,0,2*Math.PI);c.fill();
+}
+function line(x,y,u,v,color,size){
+  c.beginPath();c.strokeStyle=color;c.lineWidth=size;c.moveTo(x,y);c.lineTo(u,v);c.stroke();
+}
+function draw(now){
+  if(running){
+    phase+=Math.min(now-last,100)*rate/480;
+    if(phase>=1){phase--;w.step();report()}
+  }
+  last=now;
+  c.fillStyle="#10231f";c.fillRect(0,0,960,960);
+  const focus=w.agents[selected];
+  for(let p=0;p<256;p++){
+    const x=X(p),y=Y(p);
+    c.fillStyle=["#18352c","#19372e","#19362f","#1c3b31"][(p*31^(p*p>>3))%4];
+    c.fillRect(x-29,y-29,58,58);
+    if(focus&&Math.abs(X(focus.p)-x)<=120&&Math.abs(Y(focus.p)-y)<=120){
+      c.fillStyle=colors[selected]+"25";c.fillRect(x-29,y-29,58,58);
+    }
+    if(p%3===0){line(x-16,y+16,x-19,y+10,"#32604a",2);line(x-15,y+16,x-11,y+9,"#32604a",2)}
+  }
+  for(const p of w.food){
+    const x=X(p),y=Y(p);
+    dot(x,y,21,"#ffca5914");dot(x,y+2,11,"#fbaf4f");dot(x-3,y-2,5,"#ffe496");
+    line(x,y-8,x+7,y-16,"#ade97c",5);
+  }
+  const t=Math.min(1,phase*1.5),s=t*t*(3-2*t);
+  for(const a of w.agents){
+    const col=colors[a.id];
+    a.trail.forEach((p,i)=>dot(X(p),Y(p),selected===a.id?6:3,col+(i<3?"85":"38")));
+    const x=X(a.prev)*(1-s)+X(a.p)*s,y=Y(a.prev)*(1-s)+Y(a.p)*s;
+    dot(x,y+8,22,"#06161088");dot(x,y,selected===a.id?26:23,selected===a.id?"white":"#0c201e");
+    dot(x,y,20,col);
+    const dx=Math.sign(X(a.p)-X(a.prev))*4,dy=Math.sign(Y(a.p)-Y(a.prev))*4;
+    for(const k of [-6,6])dot(x+dx+k,y+dy,3.5,"#112422");
+    c.font="bold 17px system-ui";c.textAlign="center";c.lineWidth=5;c.strokeStyle="#10231f";
+    const label=names[a.id],h=y+(y<45?38:-24);
+    c.strokeText(label,x,h);c.fillStyle="white";c.fillText(label,x,h);
+  }
+  for(const {a,b,verb} of w.events){
+    const x=X(a.p),y=Y(a.p),gift=verb.startsWith("shared");
+    c.strokeStyle=gift?"#89ffe1":b?"#ff9b8b":"#ffdb81";c.lineWidth=3;
+    c.beginPath();c.arc(x,y,21+phase*10,0,7);c.stroke();
+    if(gift){
+      line(x,y,X(b.p),Y(b.p),"#82ffdc",3);
+      dot(x*(1-phase)+X(b.p)*phase,y*(1-phase)+Y(b.p)*phase,7,"white");
+    }
+  }
+  requestAnimationFrame(draw);
+}
+report();requestAnimationFrame(draw);
+</script></html>

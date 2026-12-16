@@ -1,8 +1,19 @@
-﻿# EDEN
+# EDEN
 
-**An artificial life lab for studying how agents learn to communicate.**
+**An artificial life lab for studying foraging, cooperation and communication.**
 
 [First experiment](#experiment-01--grove-signals) · [Run locally](#run-locally) · [System architecture](ARCHITECTURE.md) · [Raw results](results.json)
+
+## v0.2 · Live orchard
+
+[Download EDEN](https://github.com/PrashleshPratapSingh/eden/archive/refs/heads/main.zip), extract the folder and open **index.html**. Keep **orchard.js** beside it. Eight foragers explore a renewable 16 × 16 orchard in real time. No build, server or Python environment required.
+
+- Click a forager to see its 5 × 5 field of view and recent path. Click empty ground to add fruit.
+- Watch the gold harvest rings, coral collision rings and mint energy transfers. Field notes identify partners.
+- Pause and step one tick at a time, change speed from 0.5× to 4× or restart the same seed. Reproduce a run by repeating any plantings on the same ticks.
+- Run `node --test orchard.test.js` with Node 22+ to test the simulation.
+
+This release uses rule-based behavior to establish a reproducible baseline. The agents below learn a signaling code in a separate experiment.
 
 Two agents learn to find fruit together. After training, every pair succeeds at every location. Swap one agent for an equally successful stranger and performance falls to chance. What did the partners learn that the strangers missed?
 
@@ -66,4 +77,4 @@ The final command prints the scores and replaces the two generated files, result
 
 Give eight agents the same abilities in an orchard. Each can stay silent. Messages consume energy and only the agent that eats receives food. Will repeated encounters make sharing information worthwhile?
 
-The [system design](ARCHITECTURE.md) describes how to fork a world, intervene on communication and measure the difference. The spatial environment and GPU trainer are planned. The current release runs the four-grove experiment on CPU.
+The [system design](ARCHITECTURE.md) describes how to fork a world, intervene on communication and measure the difference. The orchard is live. GPU training and costly messages are planned.

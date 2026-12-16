@@ -1,6 +1,26 @@
-﻿# EDEN system architecture
+# EDEN system architecture
 
 [Project overview](README.md) / Architecture
+
+## v0.2 · Browser simulation
+
+~~~mermaid
+flowchart LR
+    Seed[Seed and plantings] --> World[Orchard state]
+    World --> Plan[Local decisions]
+    Plan --> Resolve[Simultaneous movement]
+    Resolve --> Harvest[Harvest and energy costs]
+    Harvest --> Gifts[Pairwise transfers]
+    Gifts --> Growth[Regrowth]
+    Growth --> World
+    World --> Canvas[Canvas and event log]
+~~~
+
+[orchard.js](orchard.js) owns the seeded random stream and tick logic. [index.html](index.html) interpolates between the last two cells at 480 ms per tick at normal speed. Rendering consumes no simulation randomness. The browser runs without a backend.
+
+Agents pursue the nearest visible fruit by Manhattan distance or prefer unvisited neighbors. Occupied cells are unavailable. Contested moves fail for all participants, who try a random legal detour next tick. Yields count individual rejected moves. Movement costs 1.4 energy and staying costs 0.4. Eating restores 19 up to 100. Adjacent agents differing by at least 10 transfer 5 from richer to poorer once per agent per tick in stable ID order. Energy is a tracked reserve, with no death at zero. One random growth attempt follows when fewer than 26 fruit remain. Manual planting can exceed that threshold.
+
+[Tests](orchard.test.js) cover seeded replay, bounded movement, collision resolution, food exclusion, local visibility and energy transfers. The later GPU design below remains a proposal.
 
 ## 01 · Running today
 
